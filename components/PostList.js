@@ -8,11 +8,6 @@ import LoadingSpinner from './Loading';
 
 //List component which loads posts as they come in.
 class postList extends React.Component{
-  static getInitialProps ({ store, isServer }) {
-    store.dispatch(fetchPosts());
-    return { isServer }
-  }
-
   //Determines if posts are loading.
   //This is determined by seeing if there are any posts yet.
   //This could also be done by dispatching an action
@@ -29,7 +24,11 @@ class postList extends React.Component{
 
   //Start the listener when components mount.
   componentDidMount () {
-    this.props.fetchPosts();
+    this.unsubscribe = this.props.fetchPosts();
+  }
+
+  componentWillUnmount() {
+    this.unsubscribe?.();
   }
 
   //Renders the list and all the post items returned from the listener.

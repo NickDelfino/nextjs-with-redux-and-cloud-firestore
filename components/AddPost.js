@@ -1,8 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import { Button } from 'react-bootstrap'
-import TextareaAutosize from 'react-autosize-textarea';
+
+import TextareaAutosize from 'react-textarea-autosize';
 import { updateUserPost, addPost } from '../actions'
 
 class AddPost extends React.Component {
@@ -27,19 +27,19 @@ class AddPost extends React.Component {
            width: '100%',
            outline: 'none'
           }}
-          rows={3}
+          minRows={3}
           maxRows={50}
           placeholder='Post it...'
           value={userPost}
           onChange={this.handleChange.bind(this)}
         />
         <div className='bottom-bar'>
-          <Button
-            className='bottom-bar-item'
+          <button
+            className='bottom-bar-item btn btn-default'
             onClick={this.onClick.bind(this)}
           >
             Post
-          </Button>
+          </button>
         </div>
         <style jsx>{`
           .bottom-bar{

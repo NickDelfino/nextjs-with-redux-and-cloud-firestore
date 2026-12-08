@@ -1,6 +1,6 @@
 import React from 'react'
 import { initStore } from '../store'
-import withRedux from 'next-redux-wrapper'
+import { Provider } from 'react-redux'
 import Nav from '../components/Nav';
 import PostList from '../components/PostList';
 
@@ -15,4 +15,7 @@ class Posts extends React.Component {
   }
 }
 
-export default withRedux(initStore, null, null)(Posts)
+export default function Page() {
+  const [store] = React.useState(() => initStore());
+  return <Provider store={store}><Posts /></Provider>;
+}

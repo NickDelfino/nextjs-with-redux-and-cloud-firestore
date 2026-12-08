@@ -1,20 +1,20 @@
 import React from 'react';
 import Link from 'next/link';
-import { Navbar } from 'react-bootstrap';
+;
 import Head from './Head';
 
 //Basic nav component.
 const Nav = () => (
-    <Navbar style={{ background: '#fff', margin: '0' }}>
+    <nav className='navbar navbar-default' style={{ background: '#fff', margin: '0' }}>
       <Head  title={'Post It'} />
-      <Navbar.Header>
-        <Navbar.Brand>
+      <div className='navbar-header'>
+        <div className='navbar-brand'>
           <a href="/">
             <img className="logo-item" src="/static/favicon.ico"/>
             Post It
           </a>
-        </Navbar.Brand>
-      </Navbar.Header>
+        </div>
+      </div>
       <style jsx>{`
           nav.navbar.navbar-default{
             margin: 0;
@@ -43,7 +43,7 @@ const Nav = () => (
           }
           `}
       </style>
-    </Navbar>
+    </nav>
 );
 
 export default Nav
