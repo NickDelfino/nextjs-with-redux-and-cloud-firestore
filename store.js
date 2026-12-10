@@ -1,6 +1,6 @@
 import { createStore, applyMiddleware } from 'redux'
-import { composeWithDevTools } from 'redux-devtools-extension'
-import thunkMiddleware from 'redux-thunk'
+
+import { thunk as thunkMiddleware } from 'redux-thunk'
 import { PostReducer } from './reducers/PostReducer';
 
 export const initialState = {
@@ -8,6 +8,6 @@ export const initialState = {
   userPost: ''
 };
 
-export const initStore = (initialState = initialState) => {
-  return createStore(PostReducer, initialState, composeWithDevTools(applyMiddleware(thunkMiddleware)))
+export const initStore = (preloadedState = initialState) => {
+  return createStore(PostReducer, preloadedState, applyMiddleware(thunkMiddleware))
 };

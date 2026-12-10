@@ -7,7 +7,7 @@ from '../actions/types';
 import { initialState } from '../store';
 
 // REDUCERS
-export const PostReducer = (state, action) => {
+export const PostReducer = (state = initialState, action) => {
   switch (action.type) {
     //On update user post just pass along the updated data. In this case, user inputted data is updated.
     case UPDATE_USER_POST:
@@ -19,6 +19,6 @@ export const PostReducer = (state, action) => {
     case ADD_POST_SUCCESS:
       return Object.assign({}, state, { userPost: ''});
     default:
-      return initialState
+      return state
   }
 };

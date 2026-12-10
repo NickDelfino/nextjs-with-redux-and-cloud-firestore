@@ -29,7 +29,7 @@ export const updateUserPost = (userPost) => dispatch => {
 export const addPost = (post) => async dispatch => {
   const db = await loadDB();
 
-  db.firestore().collection('posts')
+  return db.firestore().collection('posts')
       .add({
         post: post,
         timestamp: db.firestore.FieldValue.serverTimestamp()
@@ -50,10 +50,10 @@ export const addPost = (post) => async dispatch => {
 //This sets up the listener to fetch posts.
 //This pulls back an initial 50 posts but also sets
 //a listener so as new posts fill in their are added to the top.
-export const fetchPosts = () => async dispatch => {
-  const db = await loadDB();
+export const fetchPosts = () => dispatch => {
+  const db = loadDB();
 
-  db.firestore().collection('posts')
+  return db.firestore().collection('posts')
       .orderBy('timestamp', 'desc')
       .limit(50)
       .onSnapshot(snapshot => {
@@ -73,5 +73,5 @@ export const fetchPosts = () => async dispatch => {
           type: FETCH_POSTS,
           payload: newState
         })
-      });
+      }, error => console.error('Error fetching posts:', error));
 };

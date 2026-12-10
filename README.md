@@ -53,7 +53,7 @@ my-app/
   lib/
     const.js
     db.js
-  static/
+  public/static/
     favicon.ico
   reducers/
     postReducer.js
@@ -88,7 +88,7 @@ Then you are good to go. Your app will start using your Cloud Firestore.
 
 To run the project simply clone this repository and navigate into it. 
 
-Run npm install to acquire dependencies. 
+Use Node.js 24 and run `npm ci` to install the locked dependencies.
 
 Then simply perform the command `npm run dev`.
 
@@ -106,6 +106,5 @@ Builds the app for production to the `.next` folder.<br>
 
 Starts the application in production mode. 
 
-This script is made with heroku in mind. There is a port variable that needs to be
-specified for it to run. Heroku needs this for deployment.
+Use the `PORT` environment variable or `npm start -- --port 3000` to specify a port.
 
